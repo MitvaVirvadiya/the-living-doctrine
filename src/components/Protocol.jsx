@@ -20,21 +20,14 @@ export default function Protocol() {
             if (cards.length === 0) return;
 
             cards.forEach((card, index) => {
-                // We pin each card 
-                ScrollTrigger.create({
-                    trigger: card,
-                    start: "top top",
-                    pin: true,
-                    pinSpacing: false,
-                    end: `+=${window.innerHeight * (cards.length - index)}`,
-                });
-
-                // The card scales down and fades when the NEXT card covers it
+                // We use CSS sticky positioning instead of JS pinning to keep document flow intact.
+                // The inner card scales down and fades when the NEXT card covers it.
                 if (index < cards.length - 1) {
                     const nextCard = cards[index + 1];
-                    gsap.to(card, {
-                        scale: 0.9,
-                        opacity: 0.5,
+                    const innerCard = card.querySelector('.protocol-inner');
+                    gsap.to(innerCard, {
+                        scale: 0.85,
+                        opacity: 0.3,
                         filter: 'blur(20px)',
                         ease: 'none',
                         scrollTrigger: {
@@ -104,10 +97,10 @@ export default function Protocol() {
                 <div
                     key={i}
                     ref={addToRefs}
-                    className="h-[100dvh] w-full flex items-center justify-center p-6 bg-primary"
+                    className="h-[100dvh] w-full flex items-center justify-center p-6 bg-primary sticky top-0"
                     style={{ zIndex: i }}
                 >
-                    <div className="w-full max-w-6xl aspect-[4/3] md:aspect-[21/9] bg-background text-primary rounded-[3rem] p-10 md:p-16 flex flex-col md:flex-row items-center justify-between shadow-2xl relative overflow-hidden border border-textDark/10">
+                    <div className="protocol-inner w-full max-w-6xl aspect-[4/3] md:aspect-[21/9] bg-background text-primary rounded-[3rem] p-10 md:p-16 flex flex-col md:flex-row items-center justify-between shadow-2xl relative overflow-hidden border border-textDark/10">
 
                         <div className="md:w-1/2 flex flex-col justify-center h-full z-10">
                             <div className="font-data text-accent font-bold text-xl md:text-2xl mb-6 flex items-center gap-4">
